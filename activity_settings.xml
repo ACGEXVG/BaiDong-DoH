@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置页：上游合并卡 + UDP中继开关 + 公共WiFi屏蔽LAN开关 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0E141B"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/backLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="← 返回"
+        android:textColor="#FF9FB3C4"
+        android:textSize="15sp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 卡1：上游（SettingsActivity 会把两张上游卡合并成一张） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DoH 上游（阿里）"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="内置上游，默认开启"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swAli"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡2：上游第二张（会被隐藏，仅占位） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DoH 上游（腾讯）"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="内置上游，默认开启"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swTencent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡3：UDP 中继 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="UDP 中继（QUIC/HTTP3）"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="非 53 端口 UDP 流量照常转发"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swUdp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡4：公共WiFi屏蔽LAN -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="公共WiFi 防局域网扫描"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="公共WiFi 下拦截发往内网段的流量，防扫描防探测"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swBlockLan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡5：DNS 重绑定防护 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DNS 重绑定防护"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="拦截公网域名解析到内网地址的应答，防恶意网站探测内网；正常上网不受影响"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swRebind"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡6：调试日志（第五批·日志瘦身） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="调试日志"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="记录每条连接的明细。平时保持关闭更省电，排查问题时再打开"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swDebug"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡7：伪装模式（第十四批） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="伪装模式"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="对攻击探测流量演「卡死＋假死」：连上后静默不理，不回拒绝信号。自己的解析速度不受任何影响；拨动即时生效，无需重启"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+
+                <Switch
+                    android:id="@+id/swDisguise"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- 卡8：排除隧道（v3.6.11）——点击进入应用排除列表 -->
+            <LinearLayout
+                android:id="@+id/cardExclude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FF16202B"
+                android:padding="16dp"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="排除隧道 ›"
+                    android:textColor="#FFE8EDF2"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="勾选的应用不经过白洞、直接联网；适合银行、游戏、投屏等对 VPN 敏感的应用"
+                    android:textColor="#FF8A97A5"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主页：状态灯 + 状态文字 + 开关按钮 + 始终开启提示 + 日志/设置入口 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0E141B"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <!-- 状态区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="48dp">
+
+        <TextView
+            android:id="@+id/statusDot"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="#FF5B6672"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="未保护"
+            android:textColor="#FFE8EDF2"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DNS 全量加密隧道"
+        android:textColor="#FF8A97A5"
+        android:textSize="13sp"
+        android:layout_marginTop="6dp"
+        android:layout_marginStart="28dp" />
+
+    <!-- 开关按钮 -->
+    <TextView
+        android:id="@+id/actionButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="40dp"
+        android:gravity="center"
+        android:text="开启"
+        android:textColor="#FFE8EDF2"
+        android:textSize="17sp"
+        android:background="@drawable/bg_button" />
+
+    <!-- 始终开启提示（系统 VPN 常开时显示） -->
+    <TextView
+        android:id="@+id/alwaysOnHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="系统「始终开启」已指向本应用 · 点击查看"
+        android:textColor="#FF6FBF8F"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- 底部入口区：放低 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/logLink"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:text="运行日志"
+        android:textColor="#FF9FB3C4"
+        android:textSize="15sp" />
+
+    <!-- 【第十六批】设置与监测并排：监测入口在设置的右边 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/settingsLink"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="设置"
+            android:textColor="#FF9FB3C4"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/monitorLink"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="监测 ›"
+            android:textColor="#FF9FB3C4"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</LinearLayout>

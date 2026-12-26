@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 排除隧道页（v3.6.13，含搜索+锁定模式警告）：勾选的应用不经过白洞、直接联网 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0E141B"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/backLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="← 返回"
+        android:textColor="#FF9FB3C4"
+        android:textSize="15sp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="勾选的应用将不经过白洞，直接联网"
+        android:textColor="#FFE8EDF2"
+        android:textSize="14sp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="提示：仅开「始终开启」时被排除的应用可正常直连；若再开「屏蔽未使用 VPN 的所有连接」，被排除的应用会被系统完全断网"
+        android:textColor="#FFF0B658"
+        android:textSize="12sp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:id="@+id/restartHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="改动需重启隧道生效，点下方按钮即可"
+        android:textColor="#FFF0B658"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/restartLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="重启隧道使改动生效 ›"
+        android:textColor="#FF7FD4A8"
+        android:textSize="14sp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <EditText
+        android:id="@+id/searchBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="搜索应用名或包名"
+        android:textColorHint="#FF5A6B7C"
+        android:textColor="#FFE8EDF2"
+        android:textSize="14sp"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
+        android:maxLines="1"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:background="#FF16202C" />
+
+    <ListView
+        android:id="@+id/appList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#FF223040"
+        android:dividerHeight="1dp"
+        android:cacheColorHint="#00000000" />
+
+</LinearLayout>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 【vc120】监测页对齐白洞装机版布局：返回 + 三张防护卡（DDoS防护/反射DDoS防护/内网屏蔽）+ 延迟曲线 + ms 阈值正常值曲线（预警线）。
+     两张 DDoS 卡展示先锋版真实存在的防护与拦截计数：
+     DDoS 防护（SpeedGate 每源限流，强制开启）与反射 DDoS 防护（UdpNat 组播/受限广播不中继，强制开启）；
+     内网屏蔽（跟随设置页开关）。防护卡全部在图表区域之外，监测图只有两张曲线图。 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0E141B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/backLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← 返回"
+            android:textColor="#FF9FB3C4"
+            android:textSize="15sp"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp" />
+
+        <!-- 防护卡一：DDoS 防护（每源限流，强制开启，不可关闭） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/guardDdos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DDoS防护：开启｜已限流 0 次"
+                android:textColor="#FFE8EDF2"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- 防护卡二：反射 DDoS 防护（组播/受限广播不中继，强制开启，不可关闭） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/guardReflect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="反射DDoS防护：开启｜已拦截 0 次"
+                android:textColor="#FFE8EDF2"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- 防护卡三：内网屏蔽（跟随设置页开关） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/guardLan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="内网屏蔽：开启｜已拦截 0 次"
+                android:textColor="#FFE8EDF2"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DDoS 防护与反射 DDoS 防护强制开启，不可关闭；内网屏蔽跟随设置页开关；拦截计数实时刷新"
+            android:textColor="#FF8A97A5"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+
+        <!-- 图卡一：延迟曲线 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="延迟曲线（最近约1小时）"
+                android:textColor="#FFE8EDF2"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="绿=正常，红=该段触发预警；空闲段自动连线"
+                android:textColor="#FF8A97A5"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <com.baidongdoh.pioneer.WaveformView
+                android:id="@+id/waveRate"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- 图卡二：ms 阈值正常值曲线（预警线） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ms 阈值正常值曲线（预警线）"
+                android:textColor="#FFE8EDF2"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="延迟冲过这条线才算异常，线抬高=基本体在变差"
+                android:textColor="#FF8A97A5"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <com.baidongdoh.pioneer.ThresholdView
+                android:id="@+id/thresholdView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- 图卡三：【vc122】建连 RTT 与 RST/失败 时间相关性 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF161E28"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="建连 RTT 与 RST/失败（最近约1小时）"
+                android:textColor="#FFE8EDF2"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="绿=建连RTT均值，橙=DoH耗时，红柱=该分钟RST+失败；空闲段自动连线"
+                android:textColor="#FF8A97A5"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <com.baidongdoh.pioneer.RttView
+                android:id="@+id/rttView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
